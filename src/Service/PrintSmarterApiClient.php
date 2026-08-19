@@ -91,6 +91,7 @@ readonly class PrintSmarterApiClient
                 str_contains($message, 'Access denied') => ['message' => 'Access denied', 'code' => 403],
                 str_contains($message, 'Order not found') => ['message' => 'Order not found', 'code' => 404],
                 str_contains($message, 'Quantity not found') => ['message' => 'Quantity not found', 'code' => 422],
+                str_contains($message, 'Order already exists') => ['message' => 'Order already exists', 'code' => 409],
                 default => ['message' => $message, 'code' => 500],
             };
 
