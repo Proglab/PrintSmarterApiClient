@@ -7,12 +7,12 @@ use Proglab\PrintSmarterApiClient\Error\PrintSmarterApiException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-class PrintSmarterApiClient
+readonly class PrintSmarterApiClient
 {
     public function __construct(
-        private readonly string $apiKey,
-        private readonly string $apiUrl,
-        private readonly string $customerId,
+        private string $apiKey,
+        private string $apiUrl,
+        private string $customerId,
         private HttpClientInterface $client,
     ) {
     }
@@ -90,6 +90,7 @@ class PrintSmarterApiClient
             $error = match(true) {
                 str_contains($message, 'Access denied') => ['message' => 'Access denied', 'code' => 403],
                 str_contains($message, 'Order not found') => ['message' => 'Order not found', 'code' => 404],
+                str_contains($message, 'Quantity not found') => ['message' => 'Quantity not found', 'code' => 422],
                 default => ['message' => $message, 'code' => 500],
             };
 

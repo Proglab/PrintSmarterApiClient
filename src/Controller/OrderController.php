@@ -27,16 +27,9 @@ class OrderController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             try {
-
-
-                dd($order);
-
-
-
                 $result = $apiClient->addOrder($order);
 
                 return $this->render('@PrintSmarterApiClient/order/success.html.twig', [
-
                     'result' => $result,
                     'order'  => $order,
                 ]);
