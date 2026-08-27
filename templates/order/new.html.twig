@@ -134,6 +134,14 @@
                                         <label class="form-label small">{{ form_label(productForm.file_content) }}</label>
                                         {{ form_widget(productForm.file_content) }}
                                     </div>
+                                    <div class="col-md-7">
+                                        <label class="form-label small">{{ form_label(productForm.materials_content) }}</label>
+                                        {{ form_widget(productForm.materials_content) }}
+                                    </div>
+                                    <div class="col-md-7">
+                                        <label class="form-label small">{{ form_label(productForm.size) }}</label>
+                                        {{ form_widget(productForm.size) }}
+                                    </div>
                                 </div>
                                 {{ form_errors(productForm) }}
                             </div>

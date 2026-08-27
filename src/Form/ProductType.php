@@ -43,6 +43,14 @@ class ProductType extends AbstractType
                 'label' => 'URL contenu (PDF)',
                 'attr'  => ['class' => 'form-control'],
             ])
+            ->add('materials_content', TextType::class, [
+                'label' => 'Grammage papier',
+                'attr'  => ['class' => 'form-control'],
+            ])
+            ->add('size', TextType::class, [
+                'label' => 'Taille du produit',
+                'attr'  => ['class' => 'form-control'],
+            ])
         ;
     }
 
