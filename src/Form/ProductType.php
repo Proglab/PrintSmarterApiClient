@@ -38,10 +38,13 @@ class ProductType extends AbstractType
             ->add('file_cover', UrlType::class, [
                 'label' => 'URL couverture (PDF)',
                 'attr'  => ['class' => 'form-control'],
+                // Explicite : la valeur par défaut passe de 'http' à null en Symfony 8.0
+                'default_protocol' => 'http',
             ])
             ->add('file_content', UrlType::class, [
                 'label' => 'URL contenu (PDF)',
                 'attr'  => ['class' => 'form-control'],
+                'default_protocol' => 'http',
             ])
             ->add('materials_content', TextType::class, [
                 'label' => 'Grammage papier',
